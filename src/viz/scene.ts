@@ -63,6 +63,12 @@ export class Viz {
   private outObj: LineSegments2 | null = null;
   /** Различать двусторонние и односторонние рёбра. */
   showDirection = true;
+  /** Во время поиска показывать узлы и рёбра только того слоя, на котором идёт поиск. */
+  soloSearchLayer = true;
+  /** Показывать вертикальные колонны, соединяющие копии одной точки на разных слоях. */
+  showPillars = true;
+  /** Номера точек: подпись и точка, над которой она висит. */
+  private idLabels: { id: number; lab: CSS2DObject }[] = [];
   private pillars: LineSegments2 | null = null;
   private trailObj: LineSegments2 | null = null;
   private probeObj: LineSegments2 | null = null;
@@ -211,9 +217,14 @@ export class Viz {
       lab.element.remove();
       lab.removeFromParent();
     }
+    for (const { lab } of this.idLabels) {
+      lab.element.remove();
+      lab.removeFromParent();
+    }
     this.planes = [];
     this.borders = [];
     this.labels = [];
+    this.idLabels = [];
 
     const counts = new Array(L).fill(0);
     for (const n of nodes) for (let l = 0; l <= n.level; l++) counts[l]++;
@@ -294,7 +305,7 @@ export class Viz {
         const lab = new CSS2DObject(el);
         lab.position.copy(this.pos(n.id, n.level, 0.26));
         this.scene.add(lab);
-        this.labels.push(lab);
+        this.idLabels.push({ id: n.id, lab });
       }
     }
 
@@ -358,13 +369,16 @@ export class Viz {
   private updateHighlight(): void {
     const hl = this.hl;
     const L = this.layers();
+    /** Единственный показываемый слой (режим «только слой поиска») или null — показывать все. */
+    const solo = this.soloSearchLayer && hl.op === 'search' && hl.layer !== null ? hl.layer : null;
+    const shown = (l: number) => solo === null || l === solo;
 
     if (this.nodes) {
       this.pulseInstance = -1;
       for (let i = 0; i < this.inst.length; i++) {
         const { id, layer } = this.inst[i];
         const [color, scale] = this.nodeStyle(id, layer);
-        this.setInstance(i, id, layer, scale);
+        this.setInstance(i, id, layer, shown(layer) ? scale : 0);
         this.nodes.setColorAt(i, this.tmpC.setHex(color));
         if (id === hl.current && layer === hl.layer) this.pulseInstance = i;
       }
@@ -381,6 +395,8 @@ export class Viz {
       const bm = this.borders[l]?.material as THREE.LineBasicMaterial | undefined;
       if (bm) bm.color.setHex(focus ? C.borderActive : C.border);
       const e = this.edgeObjs[l];
+      if (e) e.visible = shown(l);
+      if (this.onewayObjs[l]) this.onewayObjs[l]!.visible = shown(l);
       if (e) {
         e.material.color.setHex(active ? C.edge : C.edgeDim);
         e.material.opacity = (active ? (focus ? 0.95 : 0.6) : 0.3) * (0.5 + 0.5 * this.edgeK);
@@ -392,6 +408,13 @@ export class Viz {
         o.material.linewidth = (focus ? 2.4 : 1.6) * this.edgeK;
       }
       this.labels[l]?.element.classList.toggle('active', focus);
+    }
+    if (this.pillars) this.pillars.visible = this.showPillars && solo === null;
+    // номера точек: обычно над верхней копией, в режиме одного слоя — на нём
+    for (const { id, lab } of this.idLabels) {
+      const level = this.index.nodes[id].level;
+      lab.visible = solo === null || level >= solo;
+      lab.position.copy(this.pos(id, solo === null ? level : solo, 0.26));
     }
 
     // путь обхода
@@ -437,7 +460,7 @@ export class Viz {
 
     // точка входа
     const ep = this.index.entry;
-    this.entryRing.visible = ep >= 0;
+    this.entryRing.visible = ep >= 0 && shown(this.index.nodes[ep].level);
     if (ep >= 0) this.entryRing.position.copy(this.pos(ep, this.index.nodes[ep].level, 0.01));
 
     // кольца истинных ближайших соседей (перебор): зелёное — найдено, красное — пропущено

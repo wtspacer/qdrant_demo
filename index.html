@@ -20,7 +20,7 @@
 
       <section>
         <h2>Точки</h2>
-        <div class="seg small" id="distribution">
+        <div class="seg small m-hide" id="distribution">
           <span>Распределение:</span>
           <button data-v="uniform" class="active">равномерно</button>
           <button data-v="clusters">кластеры</button>
@@ -37,7 +37,7 @@
           <button id="add-100">+100</button>
           <button id="add-10000">+10 000</button>
         </div>
-        <div class="row">
+        <div class="row m-hide">
           <input type="number" id="bulk-n" value="1000" min="1" max="100000" step="1" />
           <button id="add-bulk">Добавить N точек</button>
         </div>
@@ -55,14 +55,14 @@
         <h2>Построение <small>(меняет граф сразу)</small></h2>
         <label>M — связей на точку <output id="M-out"></output>
           <input type="range" id="M" min="2" max="16" step="1" value="4" /></label>
-        <label>efConstruction <output id="efc-out"></output>
+        <label class="m-hide">efConstruction <output id="efc-out"></output>
           <input type="range" id="efc" min="1" max="100" step="1" value="16" /></label>
-        <label>Множитель mL <output id="ml-out"></output>
+        <label class="m-hide">Множитель mL <output id="ml-out"></output>
           <input type="range" id="ml" min="0.3" max="2.5" step="0.1" value="1" /></label>
-        <label>Максимум слоёв <output id="layers-out"></output>
+        <label class="m-hide">Максимум слоёв <output id="layers-out"></output>
           <input type="range" id="layers" min="1" max="12" step="1" value="9" /></label>
-        <label class="check"><input type="checkbox" id="heuristic" checked /> Эвристика выбора соседей</label>
-        <label class="inline">Seed <input type="number" id="seed" value="42" /></label>
+        <label class="check m-hide"><input type="checkbox" id="heuristic" checked /> Эвристика выбора соседей</label>
+        <label class="inline m-hide">Seed <input type="number" id="seed" value="42" /></label>
       </section>
 
       <section>
@@ -73,7 +73,7 @@
           <input type="range" id="ef" min="1" max="100" step="1" value="4" /></label>
       </section>
 
-      <section>
+      <section class="m-hide">
         <h2>Эксперимент: эвристика</h2>
         <div class="row"><button id="preset-clusters" title="Очистить индекс и построить 2000 точек в 10 кластерах без эвристики">🎬 Пресет: кластеры без эвристики</button></div>
         <div class="row"><button id="preset-mini" title="Очистить индекс, построить 7 точек в двух облаках (M = 2, один слой; граф одинаков при любой эвристике) и пошагово вставить точку между облаками — отличие только в её связях">🧪 Мини-пресет: два облака, 7 точек</button></div>
@@ -91,7 +91,7 @@
           <button data-v="manual" class="active" title="Каждый шаг — по кнопке или →">👆 Вручную</button>
           <button data-v="instant" title="Сразу результат, без анимации">⚡ Мгновенно</button>
         </div>
-        <div class="seg small" id="granularity">
+        <div class="seg small m-hide" id="granularity">
           <span>Шаг:</span>
           <button data-v="event" title="Каждое вычисление расстояния">событие</button>
           <button data-v="node" class="active" title="Раскрытие очередного узла">узел</button>
@@ -106,7 +106,7 @@
           <button id="finish" title="Enter">⏩ До конца</button>
         </div>
         <p class="hint">Shift + клик (или Shift + R) — выполнить одну операцию мгновенно в любом режиме.</p>
-        <label>Скорость <output id="speed-out"></output>
+        <label class="m-hide">Скорость <output id="speed-out"></output>
           <input type="range" id="speed" min="-2" max="3" step="0.25" value="0" /></label>
       </section>
 
@@ -117,17 +117,19 @@
           <button id="view-side">Сбоку</button>
           <button id="view-top">Сверху</button>
         </div>
-        <div class="row">
+        <div class="row m-hide">
           <button id="pan-down" title="PageDown или [">▼ Камеру на слой ниже</button>
           <button id="pan-up" title="PageUp или ]">▲ Выше</button>
         </div>
-        <label>Расстояние между слоями <output id="gap-out"></output>
+        <label class="m-hide">Расстояние между слоями <output id="gap-out"></output>
           <input type="range" id="gap" min="0" max="5" step="0.1" value="2.4" /></label>
-        <label class="check"><input type="checkbox" id="ids" /> Номера точек</label>
-        <label class="check"><input type="checkbox" id="direction" checked /> Направление рёбер (односторонние — оранжевым)</label>
+        <label class="check m-hide"><input type="checkbox" id="solo-layer" checked /> При поиске показывать только текущий слой</label>
+        <label class="check m-hide"><input type="checkbox" id="pillars" checked /> Вертикальные колонны между копиями точки</label>
+        <label class="check m-hide"><input type="checkbox" id="ids" /> Номера точек</label>
+        <label class="check m-hide"><input type="checkbox" id="direction" checked /> Направление рёбер (односторонние — оранжевым)</label>
       </section>
 
-      <section>
+      <section class="m-hide">
         <h2>Файл</h2>
         <div class="row">
           <button id="export">Экспорт JSON</button>
@@ -136,7 +138,7 @@
         </div>
       </section>
 
-      <section>
+      <section class="m-hide">
         <h2>Легенда</h2>
         <ul class="legend">
           <li><i style="--c: #f72585"></i>запрос / вставляемая точка</li>

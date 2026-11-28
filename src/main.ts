@@ -595,6 +595,14 @@ input('direction').addEventListener('change', () => {
   viz.showDirection = input('direction').checked;
   viz.dirtyEdges = true;
 });
+input('solo-layer').addEventListener('change', () => {
+  viz.soloSearchLayer = input('solo-layer').checked;
+  viz.dirtyHl = true;
+});
+input('pillars').addEventListener('change', () => {
+  viz.showPillars = input('pillars').checked;
+  viz.dirtyHl = true;
+});
 input('ids').addEventListener('change', () => {
   viz.showIds = input('ids').checked;
   viz.dirtyGraph = true;

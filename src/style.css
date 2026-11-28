@@ -137,7 +137,11 @@ input[type='number'] {
   body { flex-direction: column; }
 
   /* Сцена сверху, панель управления под ней со своей прокруткой */
-  #viewport { order: -1; flex: none; height: 55dvh; }
+  #viewport { order: -1; flex: none; height: 62dvh; }
+
+  /* Минимальный набор управления: всё, что помечено .m-hide, подсказки и доп. панели скрыты.
+     Скрытые контролы остаются в DOM — их значения по умолчанию продолжают действовать. */
+  .m-hide, .hint, h1 small, h2 small, #add-10000, #state, #log { display: none !important; }
   #sidebar {
     width: auto; flex: 1; min-height: 0;
     padding: 12px 12px 24px;
@@ -150,11 +154,6 @@ input[type='number'] {
     left: 8px; right: 8px; top: 8px; max-width: none;
     padding: 6px 10px; font-size: 14px;
   }
-  #state {
-    top: auto; bottom: 8px; left: 8px; right: 8px; width: auto;
-    max-height: 40%; overflow-y: auto; padding: 8px 10px; font-size: 12px;
-  }
-  #log { display: none; }
 
   /* Крупнее цели под палец */
   .row { flex-wrap: wrap; }
