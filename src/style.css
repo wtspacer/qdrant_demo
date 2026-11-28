@@ -132,6 +132,10 @@ input[type='number'] {
 
 #touch-steps { display: none; }
 
+/* Быстрые тапы по кнопкам не должны превращаться в zoom двойным тапом (мобильный Safari).
+   Прокрутка и pinch-zoom остаются; на десктопе ни на что не влияет. */
+#sidebar, #touch-steps, button, input, label { touch-action: manipulation; }
+
 /* Телефоны (сенсорный ввод без hover, в т. ч. ландшафт). Десктоп с мышью сюда не попадает
    при любой ширине окна, планшеты шире 900px остаются с десктопной раскладкой. */
 @media (pointer: coarse) and (hover: none) and (max-width: 900px) {
