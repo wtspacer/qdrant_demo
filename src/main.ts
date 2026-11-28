@@ -585,6 +585,8 @@ $('reset').onclick = reset;
 $('play').onclick = () => togglePlay();
 $('step').onclick = stepForward;
 $('back').onclick = stepBack;
+$('t-step').onclick = stepForward;
+$('t-back').onclick = stepBack;
 $('finish').onclick = () => player.finish();
 $('view-iso').onclick = () => viz.setView('iso');
 $('view-side').onclick = () => viz.setView('side');
@@ -747,6 +749,9 @@ function frame(now: number): void {
     $<HTMLButtonElement>('step').disabled = !player.busy;
     $<HTMLButtonElement>('finish').disabled = !player.busy;
     $<HTMLButtonElement>('back').disabled = !player.canBack;
+    $<HTMLButtonElement>('t-step').disabled = !player.busy;
+    $<HTMLButtonElement>('t-back').disabled = !player.canBack;
+    $('touch-steps').hidden = !player.busy && !player.canBack;
     panelDirty = true;
   }
   if (panelDirty) renderPanel();
